@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://webestseller.fr/sitemap.xml
