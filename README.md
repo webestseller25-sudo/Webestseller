@@ -10,5 +10,5 @@ On t'amene des clients, pas des likes.
 - Chat Bot IA : 149€
 
 Code promo : **BIENVENUE = -10%**
-WhatsApp : 07 59 38 34 00
+WhatsApp : 06 73 10 29 50
 Site : https://webestseller.com
