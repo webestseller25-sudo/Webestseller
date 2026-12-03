@@ -1,7 +1,0 @@
-CHECKLIST V9 :
-[ ] Menu validé inchangé
-[ ] Hero simple, 0 flip, 0 gros W, 0 emoji menu
-[ ] 1 H1 / 1 title / 1 meta / canonical .com
-[ ] 0 base64 / 0 menu-overlay / 0 openBeauMenu
-[ ] Fond code défile sans blanc
-[ ] logo.png à côté de index.html
