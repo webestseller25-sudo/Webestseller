@@ -1,0 +1,32 @@
+WEBESTSELLER — MISE EN LIGNE SUR GITHUB (depuis ton téléphone)
+
+Tu es déjà sur GitHub Pages, donc ne change pas d'hébergeur.
+
+ÉTAPE 1 — SUR GITHUB (appli ou github.com, comme sur ta capture) :
+1. Ouvre ton repo webestseller (celui de ta capture)
+2. Bouton vert "Code" -> NON, pour uploader : bouton "..." / "Add file" -> "Upload files"
+3. Choisis ces 2 fichiers du ZIP dézippé :
+   - index.html  (c'est le fichier PRO corrigé)
+   - logo.png    (OBLIGATOIRE à côté, sinon logo invisible)
+4. Si GitHub demande "Replace / Overwrite" -> dis OUI pour index.html
+5. Bouton vert "Commit changes"
+
+ÉTAPE 2 — ATTENDRE 30 sec à 2 min :
+GitHub republie tout seul. Ne touche à rien.
+
+ÉTAPE 3 — VÉRIFIER :
+Ouvre https://webestseller.com en navigation privée + Ctrl+F5
+Vérifie : pas de code affiché, logo visible, MENU ouvre la page, AJOUTER met au panier.
+
+FICHIERS DANS CE ZIP :
+- index.html = ton site PRO (93 Ko, H1 SEO, bug corrigé)
+- logo.png = ton logo (à côté de index.html, ne pas renommer)
+- CNAME = webestseller.com (ton domaine, déjà dans ton repo, gardé)
+- robots.txt / sitemap.xml / llms.txt / ai.txt / README.md = tes fichiers d'origine, inchangés
+- .nojekyll = pour que GitHub serve bien logo.png
+- dossier-IA/ = contexte pour Claude / ChatGPT
+- LISEZ-MOI-GITHUB.txt = ce fichier
+
+NE PAS UPLOADER :
+- le dossier site/ de l'ancien ZIP (il ne faut pas de sous-dossier)
+- index_8.html (c'est l'ancien fichier lourd avec le bug)
