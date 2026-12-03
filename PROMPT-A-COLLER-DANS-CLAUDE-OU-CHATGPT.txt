@@ -1,5 +1,0 @@
-Colle d'abord CONTEXTE-POUR-IA.md en entier, puis :
-
-Tu es mon webmaster pro. Respecte le DOSSIER WEBESTSELLER ci-dessus.
-Tâche : [ÉCRIS ICI]
-Design inchangé, renvoie index.html complet + 5 lignes de changements.
