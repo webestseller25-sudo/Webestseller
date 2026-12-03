@@ -1,0 +1,10 @@
+CHECKLIST V8 — à cocher avant chaque publication :
+[ ] 1 H1 visible
+[ ] 1 title / 1 meta description / canonical webestseller.com
+[ ] 0 base64 / 0 menu-overlay / 0 openBeauMenu
+[ ] 1 seul système menu (openMenuPageOnly)
+[ ] Hero court : H1 + 1 ligne prix
+[ ] Fond code défile sans blanc
+[ ] Header sticky, menu opaque plein écran, × et Échap ferment
+[ ] logo.png à côté de index.html
+[ ] Test iPhone : menu, panier, devis, WhatsApp
