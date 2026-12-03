@@ -1,0 +1,1 @@
+Colle CONTEXTE-POUR-IA.md puis : Tu es mon webmaster pro. Respecte le DOSSIER V9. Tâche : [ÉCRIS ICI]. Design inchangé, renvoie index.html complet + 5 lignes de changements.
