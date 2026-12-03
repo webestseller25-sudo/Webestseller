@@ -1,0 +1,25 @@
+GUIDE INSTALLATION - WeBestSeller TOUT COMPLET
+=============================================
+
+ETAPE 1 - GITHUB
+- Ouvre ton repo webestseller
+- Supprime l'ancien index.html (3 points ... > Delete file)
+- Upload TOUS les fichiers de ce zip
+- Commit changes
+- Verifie que CNAME est toujours la (avec webestseller.com dedans)
+- Attends 1 min
+
+ETAPE 2 - VERIFIER
+- Va sur webestseller.com
+- Teste : AJOUTER + > tu dois voir [ - ] 1 [ + ] a droite
+- Teste : Panier > COMMANDER > Page Commande s'ouvre
+- Teste : Devis + > formulaire > WhatsApp
+- Teste : Chatbot bas a droite
+
+ETAPE 3 - REFERENCEMENT (une fois)
+- Google Search Console : ajoute webestseller.com + envoie sitemap.xml
+- Bing Webmaster Tools : ajoute webestseller.com + envoie sitemap.xml
+- Google Business : cree fiche WeBestSeller + 3 avis 5 etoiles
+
+ETAPE 4 - DOMAINE .FR (plus tard)
+- webestseller.fr > redirection vers webestseller.com
