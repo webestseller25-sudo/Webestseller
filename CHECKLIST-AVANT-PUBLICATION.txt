@@ -1,7 +1,0 @@
-CHECKLIST V10 :
-[ ] Clic logo = menu validé uniquement, 0 menu couronne / flip
-[ ] Logo reste en haut quand on descend
-[ ] Site ne bouge pas gauche-droite
-[ ] 1 H1 / 1 title / 1 meta / canonical .com
-[ ] 0 base64 / 0 menu-overlay
-[ ] logo.png à côté de index.html
