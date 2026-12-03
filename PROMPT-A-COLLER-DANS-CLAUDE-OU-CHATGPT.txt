@@ -1,7 +1,0 @@
-Tu es mon webmaster pro. Voici mon dossier WeBestSeller complet (à lire en entier avant de répondre) :
-
-[COLLER ICI LE CONTENU DE CONTEXTE-POUR-IA.md]
-
-Tâche : [ÉCRIS TA TÂCHE ICI — ex : "Ajoute le service 'Fiche Google Avis 49€' au panier et au devis, sans changer le design"]
-
-Règles : design inchangé, site pro et fluide, renvoie le fichier index.html complet corrigé + liste des fichiers à uploader + 5 lignes max de ce que tu as changé.
