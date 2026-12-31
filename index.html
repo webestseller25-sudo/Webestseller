@@ -34,7 +34,7 @@ article:hover{border-color:#555}h3{font-weight:500}.project em{color:#aaa}.proje
 .stage{--size:min(7.5vw,117px);height:calc(var(--size)*4.7);display:grid;place-items:center;perspective:1200px}
 .stage:after{inset:91% 18% 5%;opacity:.45;filter:blur(18px)}
 .cube,.block,.block i{width:var(--size);height:var(--size);transform-style:preserve-3d}
-.cube{position:relative;transform:rotateZ(10deg) rotateX(var(--x,-21deg)) rotateY(var(--y,-32deg));transition:transform 90ms ease-out;will-change:transform}.stage{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}.stage.dragging{cursor:grabbing}.stage.dragging .cube{transition:none}
+.cube{position:relative;transform:rotateZ(10deg) rotateX(var(--x,-21deg)) rotateY(var(--y,-32deg));transition:none;will-change:transform}.stage{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}.stage.dragging{cursor:grabbing}.stage.dragging .cube{transition:none}
 .block,.block i{position:absolute;inset:0}
 .block i{border-radius:9%;backface-visibility:hidden;border:1px solid #ffffff85;background:linear-gradient(137deg,#797a80,#1a1b20 12%,#08090c 50%,#36363b 98%);box-shadow:inset 1px 2px 3px #ffffff65,inset -2px -3px 4px #000, inset 0 0 17px #ffffff12}
 .block i:nth-child(2){background:linear-gradient(120deg,#44454c,#101013 55%,#09090a)}
@@ -161,38 +161,38 @@ for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
  cube.append(block)
 }
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-const stage=cube.parentElement,hero=stage.closest('.hero');
-let pitch=-21,yaw=-32,drag=null;
+const stage=cube.parentElement;
+let pitch=-21,yaw=-32,drag=null,previous=null;
 function orient(x,y){
- pitch=Math.max(-65,Math.min(65,x));yaw=y;
+ pitch=x%360;yaw=y%360;
  cube.style.transform='rotateZ(10deg) rotateX('+pitch+'deg) rotateY('+yaw+'deg)';
 }
-function rest(){
- drag=null;stage.classList.remove('dragging');
- cube.style.transitionDuration=motion.matches?'0ms':'300ms';
- orient(-21,-32);
+function release(){
+ drag=null;previous=null;stage.classList.remove('dragging');
 }
 stage.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||motion.matches)return;
  stage.setPointerCapture(e.pointerId);
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,pitch,yaw,k:240/stage.clientWidth};
- cube.style.transitionDuration='0ms';stage.classList.add('dragging');
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,pitch,yaw,k:Math.max(.95,340/stage.clientWidth)};
+ stage.classList.add('dragging');
 };
-hero.onpointermove=e=>{
+window.addEventListener('pointermove',e=>{
  if(motion.matches||!e.isPrimary)return;
  if(drag){
   if(e.pointerId===drag.id)orient(drag.pitch-(e.clientY-drag.y)*drag.k,drag.yaw+(e.clientX-drag.x)*drag.k);
  }else if(e.pointerType==='mouse'){
-  const r=stage.getBoundingClientRect();
-  const axis=n=>Math.max(-1,Math.min(1,2*n-1));
-  cube.style.transitionDuration='';
-  orient(-21-31*axis((e.clientY-r.top)/r.height),-32+46*axis((e.clientX-r.left)/r.width));
+  const dx=previous?e.clientX-previous.x:e.movementX;
+  const dy=previous?e.clientY-previous.y:e.movementY;
+  if(dx||dy)orient(pitch-dy*.48,yaw+dx*.6);
  }
+ if(e.pointerType==='mouse')previous={x:e.clientX,y:e.clientY};
+},{capture:true,passive:true});
+stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=e=>{
+ if(drag?.id===e.pointerId){release();if(e.pointerType==='mouse')previous={x:e.clientX,y:e.clientY}}
 };
-stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=e=>{if(drag?.id===e.pointerId)rest()};
-hero.onpointerleave=()=>{if(!drag)rest()};
-window.addEventListener('blur',rest);
-motion.addEventListener('change',rest);
+document.documentElement.addEventListener('pointerleave',()=>{previous=null});
+window.addEventListener('blur',release);
+motion.addEventListener('change',()=>{release();orient(-21,-32)});
 if(!motion.matches){
  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.animate([{opacity:0,transform:'translateY(25px)'},{opacity:1,transform:'none'}],{duration:550,easing:'ease-out'});observer.unobserve(target)}}));
  document.querySelectorAll('h2,article,.project').forEach(el=>observer.observe(el))
