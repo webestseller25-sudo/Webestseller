@@ -37,9 +37,9 @@ article:hover{border-color:#555}h3{font-weight:500}.project em{color:#aaa}.proje
 .cube{position:relative;transform:rotateZ(10deg) rotateX(var(--x,-21deg)) rotateY(var(--y,-32deg));transition:none;will-change:transform}.stage{touch-action:pan-y pinch-zoom;user-select:none;cursor:grab}.stage.dragging{cursor:grabbing}.stage.dragging .cube{transition:none}
 .block,.block i{position:absolute;inset:0}
 .block i{border-radius:9%;backface-visibility:hidden;border:1px solid #ffffff85;background:linear-gradient(137deg,#797a80,#1a1b20 12%,#08090c 50%,#36363b 98%);box-shadow:inset 1px 2px 3px #ffffff65,inset -2px -3px 4px #000, inset 0 0 17px #ffffff12}
-.block i:nth-child(2){background:linear-gradient(120deg,#44454c,#101013 55%,#09090a)}
-.block i:nth-child(5){background:linear-gradient(145deg,#55555e,#36363d 28%,#25252a 63%,#64646d)}
-.core i,.core i:nth-child(2){background:linear-gradient(135deg,#83efff,#0957b2 20%,#061c50 70%,#188ffe);border-color:#6ce6ff;box-shadow:inset 0 0 12px #219eff,0 0 13px #1386ff3d}
+.block i.side{background:linear-gradient(120deg,#44454c,#101013 55%,#09090a)}
+.block i.roof{background:linear-gradient(145deg,#55555e,#36363d 28%,#25252a 63%,#64646d)}
+.core i,.core i.side{background:linear-gradient(135deg,#83efff,#0957b2 20%,#061c50 70%,#188ffe);border-color:#6ce6ff;box-shadow:inset 0 0 12px #219eff,0 0 13px #1386ff3d}
 .block svg{width:100%;height:100%;filter:drop-shadow(0 1px 3px #0008)}.block use{fill:#b5b5bf}.core use{fill:#16161a}
 @media(max-width:700px){.hero{background:radial-gradient(ellipse at 50% 76%,#102c59,transparent 42%),#040b19;padding-block:46px 28px}.stage{--size:16vw;width:100%;margin:0}.hero h1{font-size:13.6vw}#mesh{mask-image:linear-gradient(transparent 46%,black)}.hero .row{gap:4px}.hero .btn{padding:12px}.strip{font-size:13px}}
 #intro{--ink:#040b19;--signal:#65e6ff;--snow:#f3f3f3;position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;color:var(--snow);background:radial-gradient(ellipse at 50% 46%,#102c59 0,transparent 46%),var(--ink);overflow:hidden}
@@ -88,6 +88,8 @@ article>svg{width:32px;color:#70e8ff;margin-bottom:22px}article:has([aria-presse
 #summary a{flex:none}
 .work a.project{border-color:#20375a;font-weight:550}.work a.project:hover{color:#70e8ff}
 @media(max-width:700px){h1{font-size:12.4vw}#summary{padding:9px;bottom:6px}#summary span{font-size:12px}#summary a{font-size:12px;padding:11px}nav.open{background:#071731}}
+@media(max-width:900px){header{padding:10px 3%;gap:5px}header a.btn,header #toggle{padding:10px;font-size:12px;white-space:nowrap}header .brand{gap:4px;font-size:16px}header .brand svg{width:24px}}
+@media(max-width:360px){header .brand{font-size:14px}header a.btn,header #toggle{padding:10px 7px}}
 </style></head>
 <body id="top"><dialog id="intro" aria-label="Bienvenue chez WeBestSeller"><div class="gate"><div class="mark" aria-hidden="true"></div><strong>WeBestSeller</strong><div class="line" aria-hidden="true"></div><button id="enter" autofocus>Entrer sur le site →</button></div></dialog>
 <script>
@@ -173,11 +175,14 @@ document.querySelector('header').addEventListener('click',e=>{if(e.target.closes
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 const cube=document.querySelector('.cube');
 for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
+ if(!x&&!y&&!z)continue;
  const block=document.createElement('div');
  block.className='block'+(y===0?' core':'');
  block.style.transform='translate3d('+x*104+'%,'+y*104+'%,calc(var(--size) * '+z*1.04+'))';
- for(const angle of ['rotateY(0deg)','rotateY(90deg)','rotateY(180deg)','rotateY(-90deg)','rotateX(90deg)','rotateX(-90deg)']){
+ for(const [j,angle] of ['rotateY(0deg)','rotateY(90deg)','rotateY(180deg)','rotateY(-90deg)','rotateX(90deg)','rotateX(-90deg)'].entries()){
+  if([z,x,-z,-x,-y,y][j]!==1)continue;
   const face=document.createElement('i');
+  face.className=j===1?'side':j===4?'roof':'';
   face.style.transform=angle+' translateZ(calc(var(--size) / 2))';
   if(z===1&&angle==='rotateY(0deg)')face.innerHTML='<svg viewBox="'+((x+1)*160-20)+' '+((y+1)*160-100)+' 160 160"><use href="#w"/></svg>';
   block.append(face)
@@ -187,9 +192,11 @@ for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const stage=cube.parentElement;
 let pitch=-21,yaw=-32,drag=null,previous=null;
+let pending=0;
 function orient(x,y){
  pitch=x%360;yaw=y%360;
- cube.style.transform='rotateZ(10deg) rotateX('+pitch+'deg) rotateY('+yaw+'deg)';
+ if(pending)return;
+ pending=requestAnimationFrame(()=>{pending=0;cube.style.transform='rotateZ(10deg) rotateX('+pitch+'deg) rotateY('+yaw+'deg)'});
 }
 function release(){
  drag=null;previous=null;stage.classList.remove('dragging');
@@ -225,17 +232,17 @@ if(!motion.matches){
 const canvas=$('mesh'),ctx=canvas.getContext('2d');
 let frame=0,last=-100,visible=true;
 function resizeMesh(){
- const scale=Math.min(devicePixelRatio,1.5);
+ const scale=Math.min(devicePixelRatio,1.15);
  canvas.width=canvas.clientWidth*scale;canvas.height=canvas.clientHeight*scale;
  ctx.setTransform(scale,0,0,scale,0,0);drawMesh(0)
 }
 function drawMesh(t){
- const w=canvas.clientWidth,h=canvas.clientHeight,rows=w<700?26:44;
+ const w=canvas.clientWidth,h=canvas.clientHeight,rows=w<700?17:28;
  ctx.clearRect(0,0,w,h);
  for(let j=0;j<rows;j++){
   const z=j/rows,d=1/(2.4-1.6*z);
   ctx.beginPath();
-  for(let i=-68;i<=68;i++){
+  for(let i=-68;i<=68;i+=2){
    const u=i/52,x=w*(.71+u*d*1.6);
    const y=h*(.41+d*(.48+.12*Math.sin(5*u+z*4+t)+.055*Math.cos(9*u-t)-.53*Math.exp(-((u-.56)**2)*13)));
    ctx.lineTo(x,y);
@@ -253,7 +260,7 @@ function syncMotion(){
  if(visible&&!motion.matches&&!document.hidden)frame=requestAnimationFrame(tick)
 }
 new ResizeObserver(resizeMesh).observe(canvas);
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(canvas);
+new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>.12;syncMotion()},{threshold:[0,.12,.15]}).observe(canvas);
 document.addEventListener('visibilitychange',syncMotion);motion.addEventListener('change',syncMotion);
 </script><script>
 (()=>{
@@ -262,19 +269,21 @@ document.addEventListener('visibilitychange',syncMotion);motion.addEventListener
  function label(){control.textContent=film.paused?'▶':'Ⅱ';control.setAttribute('aria-label',film.paused?'Lire la vidéo':'Mettre la vidéo en pause')}
  function sync(){
   if(!ready||!enabled||!inView||document.hidden||intro.open){film.pause();return}
-  film.play().catch(label)
+  film.play().catch(()=>{if(film.paused&&film.readyState>=1&&film.currentTime===0)film.currentTime=2.3;label()})
  }
  film.muted=true;
  film.onplay=film.onpause=label;
- film.onerror=()=>{film.parentElement.hidden=true};
+ film.onerror=()=>{if(!film.dataset.retry){film.dataset.retry='1';film.load()}else film.parentElement.hidden=true};
+ film.onloadeddata=()=>{delete film.dataset.retry;film.parentElement.hidden=false};
  control.onclick=()=>{enabled=film.paused;sync()};
  motion.addEventListener('change',()=>{enabled=!motion.matches;sync()});
  document.addEventListener('visibilitychange',sync);
  intro.addEventListener('close',sync);
  new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync()}).observe(film);
  const portrait=matchMedia('(orientation: portrait)'),bar=document.querySelector('.track i');
- let resume=0,ready=false;
+ let resume=0,ready=false,swap;
  function source(){
+  if(film.src.endsWith(portrait.matches?'Hero-Mobile.mp4':'Hero-FullHD.mp4'))return;
   if(ready)resume=film.currentTime;
   ready=false;
   film.onloadedmetadata=()=>{
@@ -286,7 +295,7 @@ document.addEventListener('visibilitychange',syncMotion);motion.addEventListener
   film.src=portrait.matches?'Webestseller-Hero-Mobile.mp4':'Webestseller-Hero-FullHD.mp4';
  }
  film.ontimeupdate=()=>{if(film.duration)bar.style.transform='scaleX('+film.currentTime/film.duration+')'};
- portrait.addEventListener('change',source);
+ portrait.addEventListener('change',()=>{clearTimeout(swap);swap=setTimeout(source,180)});
  source();
 })();
 </script></body></html>
