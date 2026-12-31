@@ -79,6 +79,15 @@ input:autofill,textarea:autofill{box-shadow:inset 0 0 0 1000px #081426;-webkit-t
 .track i{display:block;height:100%;background:#71e6ff;transform:scaleX(0);transform-origin:left;box-shadow:0 0 9px #2faaff}
 @media(orientation:portrait){.cinema video{aspect-ratio:9/16;max-height:calc(100svh - 68px);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}.filmbar{bottom:12px;gap:12px;left:5%;right:5%}.cinema:after{background:linear-gradient(transparent 80%,#040b19)}}
 @media(max-height:500px) and (orientation:landscape){.filmbar{position:relative;left:0;bottom:0;padding:6px 5%;background:#040b19}.cinema video{max-height:calc(100svh - 124px)}}h1 span{color:#71e6ff}.hero p,.light p,nav,p,.strip{color:#b4c5dc}.brand svg{filter:drop-shadow(0 0 8px #228fff45)}.project em{color:#a7bdd8}.block use{fill:#b0ecff}.core use{fill:#051833}article,form{background:linear-gradient(140deg,#10213d,#071123);border-color:#1d3655}header{border-color:#1a3050}.filmbar a:focus-visible{outline-color:#71e6ff}
+h1,h2,h3{font-family:"Segoe UI",Arial,sans-serif;font-weight:650;letter-spacing:-.055em}h1{font-size:min(6.6vw,116px)}h2{font-size:clamp(36px,4.6vw,78px)}h3{letter-spacing:-.035em}small,.light small{color:#72e6ff;letter-spacing:.11em;text-transform:uppercase;font-size:12px}
+.azure,button[aria-pressed=true]{background:linear-gradient(115deg,#1549ac,#0863a3);border-color:#308ada}
+article>svg{width:32px;color:#70e8ff;margin-bottom:22px}article:has([aria-pressed=true]){border-color:#5ce4ff;background:linear-gradient(140deg,#123965,#08192e)}
+#menu{background:radial-gradient(ellipse at 85% 20%,#112956,transparent 58%),#040b19}
+#summary{position:sticky;bottom:14px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#071731f5;border:1px solid #2a5185;border-radius:16px;padding:12px 16px;box-shadow:0 10px 40px #0006}
+#summary span{font-size:14px;color:#91ecff;white-space:pre-line}
+#summary a{flex:none}
+.work a.project{border-color:#20375a;font-weight:550}.work a.project:hover{color:#70e8ff}
+@media(max-width:700px){h1{font-size:12.4vw}#summary{padding:9px;bottom:6px}#summary span{font-size:12px}#summary a{font-size:12px;padding:11px}nav.open{background:#071731}}
 </style></head>
 <body id="top"><dialog id="intro" aria-label="Bienvenue chez WeBestSeller"><div class="gate"><div class="mark" aria-hidden="true"></div><strong>WeBestSeller</strong><div class="line" aria-hidden="true"></div><button id="enter" autofocus>Entrer sur le site →</button></div></dialog>
 <script>
@@ -105,7 +114,7 @@ input:autofill,textarea:autofill{box-shadow:inset 0 0 0 1000px #081426;-webkit-t
 <div class="row"><a class="btn azure" href="#menu">Voir les tarifs →</a><a class="btn" href="#exemples">Nos réalisations ↓</a></div></div>
 <div class="stage" aria-hidden="true"><div class="cube"></div></div></section>
 <div class="strip"><span>−10 % avec le code <b>BIENVENUE</b></span><a href="#plaques">Plaques d’avis Google offertes · NFC + QR code ↗</a></div>
-<section class="light" id="menu"><small>01 / Services et tarifs</small><h2>Compose ton projet.</h2><p>Choisis une ou plusieurs prestations pour estimer ton budget.</p><div class="grid" id="offers"></div><br><a class="btn azure" href="#cart-section">Voir ma sélection ↓</a></section>
+<section class="light" id="menu"><small>01 / Services et tarifs</small><h2>Compose ton projet.</h2><p>Choisis une ou plusieurs prestations pour estimer ton budget.</p><div class="grid" id="offers"></div><br><div id="summary"><span id="estimate"></span><a class="btn azure" href="#cart-section">Mon devis ↓</a></div></section>
 <section class="split band" id="plaques"><div><small>02 / Offert</small><h2>Des avis Google<br>en un geste.</h2><p>On t’offre des plaques d’avis Google à poser au comptoir. Tes clients approchent leur téléphone compatible NFC ou scannent le QR code pour partager leur expérience.</p><a class="btn" id="gift" href="#devis-complet">Demander ma plaque ↗</a></div>
 <div class="plate" aria-hidden="true"><b>Google</b><div>★★★★★</div>Ton avis compte<svg viewBox="0 0 80 80" fill="none" stroke="#6ce6ff" stroke-width="5" stroke-linecap="round"><path d="M12 30Q18 40 12 50M24 22Q35 40 24 58M37 15Q52 40 37 65M51 9Q70 40 51 71"/></svg>NFC &nbsp; / &nbsp; QR CODE</div></section>
 <section id="exemples" class="light work"><small>03 / Réalisations</small><h2>Nos projets en ligne.</h2>
@@ -113,7 +122,7 @@ input:autofill,textarea:autofill{box-shadow:inset 0 0 0 1000px #081426;-webkit-t
 <a class="project" href="https://lmv-solutions.fr/">LMV Solutions <em>Création de jardins ↗</em></a>
 <a class="project" href="https://www.depanne550.fr/">Dépann’550 <em>Dépannage automobile ↗</em></a>
 <a class="project" href="https://www.google.com/maps/place/Depann%E2%80%99550/@48.7759094,2.3580764,17z/data=!4m6!3m5!1s0x47e671005b694863:0x27d0fa987330e32!8m2!3d48.7759094!4d2.3580764!16s%2Fg%2F11p2nzkq1r">Depann’550 <em>Fiche Google Maps ↗</em></a>
-<a class="btn azure" href="https://maps.app.goo.gl/MgwK95x3mttnVZAS7?g_st=ic">Voir sur Google Maps ↗</a></section>
+</section>
 <section class="split" id="devis-complet"><div><small>04 / Devis gratuit</small><h2>On en parle ?</h2><p>Tu hésites entre plusieurs services ? Décris ton activité et ce que tu veux obtenir. On t’aide à choisir.</p><div class="row"><a class="btn" href="tel:+33673102950">06 73 10 29 50</a><a class="btn" href="https://wa.me/33673102950">WhatsApp ↗</a></div></div>
 <form id="cart-section"><h3>Ta sélection</h3><div id="items"></div><a href="#menu">Modifier les services ↑</a><hr>
 <label><input type="checkbox" id="plaque"> Plaque Google NFC + QR code offerte</label>
@@ -137,9 +146,10 @@ const services=[
 ['E-mail marketing',99,1,'Partage tes nouveautés avec tes abonnés.'],
 ['Chatbot IA',149,0,'Réponds aux questions courantes, même après la fermeture.']];
 const selected=new Set(), euros=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(n)?0:2});
+const icons=['M2 4H22V20H2ZM2 9H22M5 6.5H7','M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0','M8 11L16 6M8 13L16 18M8 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0','M3 4H21V17H10L4 21V17H3ZM7 9H17M7 12H13','M2 5H22V19H2ZM2 5L12 13L22 5','M4 7H20V20H4ZM12 7V2M9 12V14M15 12V14M2 12V16M22 12V16'];
 services.forEach(([name,price,m,desc],i)=>{
  const card=document.createElement('article');
- card.innerHTML='<h3>'+name+'</h3><p>'+desc+'</p><button aria-pressed="false" aria-label="'+name+' : '+price+' euros'+(m?' par mois':'')+'">'+euros(price)+(m?' / mois':'')+'<span>Ajouter +</span></button>';
+ card.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg><h3>'+name+'</h3><p>'+desc+'</p><button aria-pressed="false" aria-label="'+name+' : '+price+' euros'+(m?' par mois':'')+'">'+euros(price)+(m?' / mois':'')+'<span>Ajouter +</span></button>';
  const b=card.querySelector('button');
  b.onclick=()=>{if(selected.has(i))selected.delete(i);else selected.add(i);b.setAttribute('aria-pressed',selected.has(i));b.firstElementChild.textContent=selected.has(i)?'Retirer −':'Ajouter +';update()};
  $('offers').append(card)
@@ -148,6 +158,7 @@ function update(){
  const sums=[0,0];$('count').textContent=selected.size;
  $('items').textContent=Array.from(selected,i=>{const [name,n,m]=services[i];sums[m]+=n;return name}).join(' · ')||'Aucun service sélectionné';
  $('total').textContent=sums.map((n,i)=>n?(i?'Mensuel : ':'Ponctuel : ')+euros(n*($('promo').checked?.9:1)):'').filter(Boolean).join('\n')||'Devis gratuit';
+ $('estimate').textContent=selected.size?$('total').textContent+($('promo').checked?'\n−10 % inclus':''):'Besoin de conseils ?';
 }
 $('promo').onchange=update;update();
 $('gift').onclick=()=>{$('plaque').checked=true};
