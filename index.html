@@ -90,14 +90,47 @@ article>svg{width:32px;color:#70e8ff;margin-bottom:22px}article:has([aria-presse
 @media(max-width:700px){h1{font-size:12.4vw}#summary{padding:9px;bottom:6px}#summary span{font-size:12px}#summary a{font-size:12px;padding:11px}nav.open{background:#071731}}
 @media(max-width:900px){header{padding:10px 3%;gap:5px}header a.btn,header #toggle{padding:10px;font-size:12px;white-space:nowrap}header .brand{gap:4px;font-size:16px}header .brand svg{width:24px}}
 @media(max-width:360px){header .brand{font-size:14px}header a.btn,header #toggle{padding:10px 7px}}
+
+#intro .line{height:7px;width:100%;margin:12px auto 26px;border-radius:20px;background:#19355a}
+#intro .line:after{animation:none;border-radius:inherit;background:linear-gradient(90deg,#326aff,#64f2ff);box-shadow:0 0 16px #36caff88;transform-origin:left;transform:scaleX(var(--progress,0))}
+#status{display:flex;justify-content:space-between;margin-top:26px;color:#99eaff;font:14px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+#toggle,#basket,.dock button,#sheet button,#sheet a{display:flex;align-items:center;gap:8px;min-height:44px;background:linear-gradient(120deg,#153251,#091934);border:1px solid #78bcff44;color:#e3f6ff;border-radius:13px;padding:10px 15px;justify-content:center}
+#toggle:before{content:'☰';color:#72ebff}#basket:before{content:'';width:14px;height:13px;border:1.6px solid #75eaff;border-radius:3px;box-shadow:inset 0 3px #418fe4}
+header{gap:12px}header .brand{margin-right:auto}nav{margin-right:auto}
+.dock{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;z-index:4}
+.dock button{box-shadow:0 6px 24px #02071977}
+#sheet{inset:85px 20px auto auto;margin:0;width:min(375px,calc(100vw - 32px));max-height:calc(100dvh - 110px);padding:22px;border:1px solid #72bcff50;border-radius:22px;background:linear-gradient(145deg,#132e51,#06132a 75%);box-shadow:0 20px 70px #0008;color:#eff8ff}
+#sheet[open]{animation:panelIn .21s ease-out}
+#sheet::backdrop{background:#010818aa}
+#sheet.bottom{inset:auto 20px 20px auto}
+#sheet h2{font-size:24px;margin:9px 0 26px;letter-spacing:-.03em}
+#sheet p{font-size:16px;white-space:pre-line;margin:16px 0;color:#d4e9ff}
+#sheet #dismiss{float:right;padding:0;width:44px;font-size:21px}
+#panel{display:grid;gap:9px;clear:both}
+#panel a,#panel button{justify-content:space-between;width:100%;text-align:left}
+#sheet a:hover,#sheet button:hover,#toggle:hover,#basket:hover{border-color:#64e3ff}
+#sheet .go{background:linear-gradient(105deg,#74eefa,#79aaff);color:#061329;font-weight:650}
+#sheet .wa,.dock .wa{background:#0b352f;color:#b5ffdf;border-color:#42dfab66}
+#sheet textarea{margin:0;resize:vertical}
+html:has(#sheet[open]){overflow:hidden}
+.tapwave{position:fixed;width:12px;height:12px;border:2px solid #89faff;border-radius:100%;box-shadow:0 0 8px #2fdfff;pointer-events:none;z-index:100;animation:wave .42s ease-out forwards}
+@keyframes wave{from{transform:scale(.3)}to{transform:scale(4);opacity:0}}
+@keyframes panelIn{from{opacity:0;transform:translateY(9px) scale(.97)}}
+@media(max-width:1100px){header nav{display:none}}
+@media(max-width:700px){header a.btn.azure{display:none}#basket,#toggle{font-size:13px;padding:9px;gap:4px}header{gap:5px}.dock{top:auto;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex}.dock button{padding:9px 12px;font-size:13px}#sheet,#sheet.bottom{inset:auto 16px 16px;max-height:85dvh}footer{padding-bottom:90px}#summary{bottom:68px}.filmbar{bottom:64px}.cinema video{margin-bottom:50px}.cinema:after{background:linear-gradient(transparent 75%,#040b19 95%)}}
+@media(max-width:360px){#basket:before,#toggle:before{display:none}}
+@media(max-height:500px){#sheet,#sheet.bottom{inset:10px 16px auto auto;max-height:calc(100dvh - 20px)}.dock{top:auto;display:flex;bottom:5px}.filmbar{bottom:0}.cinema video{margin:0}}
+@media(min-width:701px){.filmbar{right:280px}#summary{bottom:76px}footer{padding-bottom:85px}}
+@media(max-height:500px){.filmbar{padding-right:245px}}
+body:has(#cart-section:focus-within) .dock{visibility:hidden}
 </style></head>
-<body id="top"><dialog id="intro" aria-label="Bienvenue chez WeBestSeller"><div class="gate"><div class="mark" aria-hidden="true"></div><strong>WeBestSeller</strong><div class="line" aria-hidden="true"></div><button id="enter" autofocus>Entrer sur le site →</button></div></dialog>
+<body id="top"><dialog id="intro" aria-label="Bienvenue chez WeBestSeller"><div class="gate"><div class="mark" aria-hidden="true"></div><strong>WeBestSeller</strong><div id="status">Chargement du site <span id="percent">0 %</span></div><div class="line" role="progressbar" aria-label="Préparation de l’accueil" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div><button id="enter" autofocus>Entrer sur le site →</button></div></dialog>
 <script>
 (()=>{
  const d=document.getElementById('intro'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
  if(!d.showModal||reduce.matches||location.hash)return;
- const key='wbs-intro-v3';
- try{if(sessionStorage.getItem(key))return}catch{}
+ const key='wbs-intro-v4';
+ try{if(sessionStorage.getItem(key)&&performance.getEntriesByType('navigation')[0]?.type==='back_forward')return}catch{}
  const mark=d.querySelector('.mark');
  for(let i=-8;i<=0;i++)mark.insertAdjacentHTML('beforeend','<svg style="--i:'+i+'" viewBox="0 0 440 280"><path d="M0 10H83L136 165L185 34H253L305 165L357 10H440L348 270H266L219 150L174 270H92Z"/></svg>');
  let timer;
@@ -106,11 +139,37 @@ article>svg{width:32px;color:#70e8ff;margin-bottom:22px}article:has([aria-presse
  d.querySelector('button').onclick=closeIntro;
  d.onclose=()=>{clearTimeout(timer);try{sessionStorage.setItem(key,'1')}catch{}};
  reduce.addEventListener('change',closeIntro,{once:true});
- d.showModal();timer=setTimeout(leave,1850);
+ d.showModal();
+ const line=d.querySelector('.line'),percent=d.querySelector('#percent');
+ let value=0,target=20,start=null,frame,finished=false;
+ function advance(n){target=Math.max(target,n)}
+ function step(t){
+  if(!d.open)return;
+  if(start===null)start=t;value=Math.min(target,Math.floor((t-start)/14));
+  line.style.setProperty('--progress',value/100);
+  line.setAttribute('aria-valuenow',value);
+  percent.textContent=value+' %';
+  if(value===100){finished=true;clearTimeout(timer);timer=setTimeout(leave,160)}
+  else frame=requestAnimationFrame(step);
+ }
+ frame=requestAnimationFrame(step);
+ timer=setTimeout(()=>{cancelAnimationFrame(frame);if(!finished)leave()},3500);
+ document.addEventListener('DOMContentLoaded',()=>{
+  const video=document.getElementById('film');
+  advance(55);
+  video.addEventListener('loadedmetadata',()=>advance(75));
+  video.addEventListener('loadeddata',()=>advance(100));
+  video.addEventListener('error',()=>advance(100));
+  if(video.readyState>=2||navigator.connection?.saveData)advance(100);
+  else if(video.readyState)advance(75);
+ },{once:true});
+ d.addEventListener('close',()=>cancelAnimationFrame(frame));
 })();
 </script><header><a class="brand" href="#top"><svg viewBox="0 0 440 280" aria-hidden="true"><path id="w" fill="#65e6ff" d="M0 10H83L136 165L185 34H253L305 165L357 10H440L348 270H266L219 150L174 270H92Z"/></svg>WeBestSeller</a>
-<nav id="links"><a href="#menu">Services</a><a href="#plaques">Plaques Google</a><a href="#exemples">Réalisations</a><a href="#cart-section">Panier (<span id="count">0</span>)</a></nav>
-<a class="btn azure" href="#devis-complet">Devis gratuit ↗</a><button id="toggle" aria-controls="links" aria-expanded="false">Menu</button></header>
+<nav id="links"><a href="#menu">Services</a><a href="#plaques">Plaques Google</a><a href="#exemples">Réalisations</a></nav>
+<a class="btn azure" href="#devis-complet">Devis gratuit ↗</a><button id="toggle" data-open="menu">Menu</button><button id="basket" data-open="cart">Panier <span id="count">0</span></button></header>
+<div class="dock"><button data-open="guide">✧ Assistant</button><button class="wa" data-open="wa">WhatsApp ↗</button></div>
+<dialog id="sheet" aria-labelledby="panelTitle"><button id="dismiss" aria-label="Fermer">×</button><h2 id="panelTitle"></h2><div id="panel"></div></dialog>
 <main><section class="cinema" aria-label="Présentation vidéo de WeBestSeller"><video id="film" width="1920" height="1080" muted playsinline loop preload="metadata" aria-label="Présentation des services de visibilité locale de WeBestSeller"></video><div class="filmbar"><a href="#menu">Voir les tarifs <span aria-hidden="true">↓</span></a><span class="track" aria-hidden="true"><i></i></span><button id="playFilm" aria-label="Lire la vidéo">▶</button></div></section><section class="hero"><canvas id="mesh" aria-hidden="true"></canvas><div><small>Studio web & visibilité locale</small><h1>Des clients.<br><span>Pas des likes.</span></h1>
 <p>On crée ton site et ta fiche Google pour que tes futurs clients te trouvent et te contactent.</p>
 <div class="row"><a class="btn azure" href="#menu">Voir les tarifs →</a><a class="btn" href="#exemples">Nos réalisations ↓</a></div></div>
@@ -169,10 +228,58 @@ $('cart-section').onsubmit=e=>{
  const message=['Bonjour WeBestSeller, je souhaite un devis gratuit.',$('items').textContent,$('plaque').checked?'Plaque Google NFC + QR code offerte':'',$('promo').checked?'BIENVENUE −10 %':'',$('total').textContent,...f.values()].filter(Boolean).join('\n');
  location.href='https://wa.me/33673102950?text='+encodeURIComponent(message)
 };
-function menu(open){$('links').classList.toggle('open',open);$('toggle').setAttribute('aria-expanded',open)}
-$('toggle').onclick=()=>menu(!$('links').classList.contains('open'));
-document.querySelector('header').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const sheet=$('sheet'),panel=$('panel');
+let opener;
+const titles={menu:'Menu',cart:'Mon panier',guide:'Assistant de projet',wa:'WhatsApp'};
+function showPanel(kind,button){
+ if(opener)opener.setAttribute('aria-expanded','false');opener=button;
+ sheet.classList.toggle('bottom',kind==='guide'||kind==='wa');
+ $('panelTitle').textContent=titles[kind];
+ panel.replaceChildren();
+ function add(tag,text,cls=''){
+  const el=document.createElement(tag);el.className=cls;el.textContent=text;panel.append(el);return el
+ }
+ function link(name,href,cls=''){const a=add('a',name+' →',cls);a.href=href;return a}
+ if(kind==='menu'){
+  link('Accueil','#top');link('Services et tarifs','#menu');link('Plaques Google','#plaques');link('Réalisations','#exemples');link('Demander un devis','#devis-complet','go')
+ }else if(kind==='cart'){
+  for(const i of selected){
+   const [name,n,m]=services[i];
+   const remove=add('button',name+' · '+euros(n)+(m?' / mois':'')+'  ×');
+   remove.setAttribute('aria-label','Retirer : '+name);
+   remove.onclick=()=>{$('offers').querySelectorAll('button')[i].click();showPanel('cart',button);(panel.querySelector('button')||panel.querySelector('a')).focus()}
+  }
+  if($('plaque').checked)add('p','Plaque NFC + QR code offerte');
+  if(selected.size)add('p',$('total').textContent+($('promo').checked?'\nRemise de 10 % incluse.':''));
+  else if(!$('plaque').checked)add('p','Ton panier est vide. Choisis tes services pour calculer ton budget.');
+  if(selected.size||$('plaque').checked)link('Finaliser mon devis','#cart-section','go');
+  link('Voir les services','#menu')
+ }else if(kind==='guide'){
+  add('p','Quel est ton objectif ?');
+  const reply=add('p','');reply.setAttribute('aria-live','polite');reply.hidden=true;
+  for(const [goal,i] of [['Créer mon site',0],['Être visible sur Google Maps',1],['Animer mes réseaux',2],['Répondre automatiquement',5]]){
+   add('button',goal).onclick=()=>{const [name,n,m,desc]=services[i];reply.hidden=false;reply.textContent=name+' · '+euros(n)+(m?' / mois':'')+'\n'+desc;panel.querySelector('.pick')?.remove();const b=add('button',selected.has(i)?'Voir mon devis':'Ajouter au devis','pick go');b.onclick=()=>{if(!selected.has(i))$('offers').querySelectorAll('button')[i].click();showPanel('cart',button)}}
+  }
+ }else{
+  add('p','Bonjour ! Décris ton projet et poursuis la discussion sur WhatsApp.');
+  const msg=add('textarea','');msg.rows=3;msg.maxLength=700;msg.placeholder='Ton message…';msg.setAttribute('aria-label','Message WhatsApp');
+  const send=link('Ouvrir WhatsApp','https://wa.me/33673102950','wa');
+  msg.oninput=()=>send.href='https://wa.me/33673102950?text='+encodeURIComponent(msg.value.trim());
+ }
+ if(!sheet.open)sheet.showModal();
+ button.setAttribute('aria-expanded','true')
+}
+document.querySelectorAll('[data-open]').forEach(b=>{b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.onclick=()=>showPanel(b.dataset.open,b)});
+$('dismiss').onclick=()=>sheet.close();
+sheet.onclose=()=>{if(!sheet.open)opener?.setAttribute('aria-expanded','false')};
+sheet.onclick=e=>{if(e.target.closest('a'))sheet.close();else if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a,summary');
+ if(!b||motion.matches||!e.detail)return;
+ const wave=document.createElement('span');wave.className='tapwave';
+ wave.style.left=e.clientX-6+'px';wave.style.top=e.clientY-6+'px';
+ (b.closest('dialog')||document.body).append(wave);setTimeout(()=>wave.remove(),480)
+},true);
 const cube=document.querySelector('.cube');
 for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
  if(!x&&!y&&!z)continue;
@@ -271,7 +378,7 @@ document.addEventListener('visibilitychange',syncMotion);motion.addEventListener
   if(!ready||!enabled||!inView||document.hidden||intro.open){film.pause();return}
   film.play().catch(()=>{if(film.paused&&film.readyState>=1&&film.currentTime===0)film.currentTime=2.3;label()})
  }
- film.muted=true;
+ film.muted=true;if(enabled)film.preload='auto';
  film.onplay=film.onpause=label;
  film.onerror=()=>{if(!film.dataset.retry){film.dataset.retry='1';film.load()}else film.parentElement.hidden=true};
  film.onloadeddata=()=>{delete film.dataset.retry;film.parentElement.hidden=false};
